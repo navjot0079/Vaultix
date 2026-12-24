@@ -7,7 +7,6 @@ import {
   HiOutlineBanknotes,
   HiOutlineChartBar,
   HiOutlineCheck,
-  HiOutlineChevronDown,
   HiOutlineCreditCard,
   HiOutlineShieldCheck,
   HiOutlineSparkles,
@@ -437,7 +436,7 @@ function LandingPage() {
                 Start for free <HiOutlineArrowRight className="h-4 w-4" />
               </Link>
               <a href="#product" className="landing-secondary-button">
-                Take a look <HiOutlineChevronDown className="h-4 w-4" />
+                Take a look <HiOutlineArrowRight className="h-4 w-4" />
               </a>
             </motion.div>
             <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t pt-5 text-xs opacity-55">
@@ -477,7 +476,7 @@ function LandingPage() {
                   <div>
                     <div className="mb-4 flex items-center justify-between">
                       <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[#243600] text-[#C5F36B]"><Icon className="h-5 w-5" /></span>
-                      {label && <span className={`font-mono text-[10px] ${title === 'Smart Budgeting' ? 'text-[#8FB938]' : 'opacity-45'}`}>{label}</span>}
+                      {label && <span className="font-mono text-[10px] font-medium text-[#A1A1AA]">{label}</span>}
                     </div>
                     <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
                     <p className="mt-2 text-sm leading-6 text-[#B5B8B0]">{description}</p>
@@ -504,10 +503,15 @@ function LandingPage() {
                     </div>
                   )}
                   {title === 'Spending Analytics' && (
-                    <div className="flex h-14 items-end gap-1.5 border-t border-[#2B2E2A] pt-2">
-                      {['45%', '62%', '52%', '78%', '92%', '68%'].map((height, barIndex) => (
-                        <div key={barIndex} className={`flex-1 rounded-sm ${barIndex === 2 || barIndex === 5 ? 'bg-[#8FB938]' : barIndex === 4 ? 'bg-[#C5F36B]' : 'bg-[#2B2E2A]'}`} style={{ height }} />
-                      ))}
+                    <div className="border-t border-[#2B2E2A] pt-2">
+                      <div className="flex h-10 items-end gap-1.5">
+                        {['45%', '62%', '52%', '78%', '92%', '68%'].map((height, barIndex) => (
+                          <div key={barIndex} className={`flex-1 rounded-sm ${barIndex === 2 || barIndex === 5 ? 'bg-[#8FB938]' : barIndex === 4 ? 'bg-[#C5F36B]' : 'bg-[#2B2E2A]'}`} style={{ height }} />
+                        ))}
+                      </div>
+                      <div className="mt-1 flex justify-between text-[9px] text-[#999D96]">
+                        {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map((month) => <span key={month}>{month}</span>)}
+                      </div>
                     </div>
                   )}
                   {title === 'Recurring Transactions' && (
@@ -553,7 +557,7 @@ function LandingPage() {
                 <div className="flex flex-col justify-between gap-6">
                   <div>
                     <div className="mb-4 flex items-center justify-between">
-                      <span className="rounded-full bg-[#243600] px-3 py-1 font-mono text-[10px] text-[#C5F36B]">{step}</span>
+                      <span className="rounded-full border border-[#BAE638]/40 bg-[#243600] px-3 py-1 font-mono text-[10px] text-[#BAE638]">{step}</span>
                       <span className="text-[22px] text-[#C5F36B]" aria-hidden="true">{iconName === 'account_balance' ? '▦' : iconName === 'category' ? '▥' : '↗'}</span>
                     </div>
                     <h3 className="text-lg font-semibold">{title}</h3>
